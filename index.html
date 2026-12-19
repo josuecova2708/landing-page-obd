@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnóstico vehicular — UAGRM</title>
+<meta name="description" content="Diagnóstico vehicular preventivo del parque automotor de la UAGRM: adaptador OBD-II por Bluetooth, diagnóstico con IA y órdenes de trabajo automáticas.">
+<link rel="icon" href="assets/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  ocasión (landing de un proyecto universitario), sobria
+   IDEA   el propio adaptador OBD-II: el tutorial 3D es la portada
+   PICTURE el demo 3D interactivo (demo-3d.html) a lo ancho del hero
+   COLOUR hero noche #0e1016 + naranja #f58a0a del demo; abajo blanco con el navy institucional #000878
+   TYPE   Inter Tight 700 + Inter
+   LAYOUT laptop: título a la izquierda, 3D a la derecha (60 %); móvil: título, 3D, botones */
+:root{--night:#0e1016;--night-2:#161a24;--orange:#f58a0a;--navy:#000878;--navy-soft:#eef0fa;--ink:#0f172a;--ink-2:#475569;--line:#e2e8f0;--bg:#fff;--ok:#15803d;--danger:#b91c1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* Navegación */
+.nav{position:sticky;top:0;z-index:10;background:rgba(14,16,22,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#eef1f6;padding:12px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;margin-right:auto}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav nav{display:flex;gap:18px;font-size:15px}
+.nav nav a{text-decoration:none;color:#c3c9d4}
+.nav nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 Inter,sans-serif;padding:13px 20px;border-radius:11px;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.btn-orange{background:var(--orange);color:#1a1004}
+.btn-ghost{border-color:rgba(255,255,255,.22);color:#eef1f6}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-line{border-color:var(--line);color:var(--ink);background:#fff}
+.nav .btn{padding:10px 16px;font-size:14px}
+
+/* Hero */
+.hero{background:radial-gradient(900px 600px at 75% 40%,#2a3147 0%,transparent 65%),radial-gradient(700px 500px at 10% 100%,#3a2413 0%,transparent 60%),var(--night);color:#eef1f6;padding-block:clamp(32px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,58px)}
+.lead{color:#aab2c0;font-size:18px;margin:20px 0 28px;max-width:34em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+.facts b{display:block;font:700 24px/1.1 "Inter Tight",sans-serif;color:#fff}
+.facts span{font-size:14px;color:#9aa3b2}
+.stage{position:relative;height:min(78vh,680px);min-height:460px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 80px rgba(0,0,0,.45);background:var(--night)}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hint{margin:12px 0 0;font-size:14px;color:#9aa3b2;text-align:center}
+
+/* Secciones claras */
+.head{max-width:720px;margin-bottom:44px}
+.head h2{font-size:clamp(30px,3.4vw,42px)}
+.head p{color:var(--ink-2);font-size:18px;margin:14px 0 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:30px}
+.panel h3{font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.panel li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--ink-2)}
+.panel li b{color:var(--ink);font-weight:600}
+.panel.now{background:#fdf6f6;border-color:#f3dede}
+.panel.next{background:var(--navy-soft);border-color:#d9ddf3}
+.ic{width:22px;height:22px;margin-top:2px}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{position:relative;padding:0 22px 0 0}
+.step .node{width:64px;height:64px;border-radius:18px;background:var(--navy);color:#fff;display:grid;place-items:center;margin-bottom:18px;position:relative;z-index:1}
+.step .node svg{width:32px;height:32px}
+.step:not(:last-child)::after{content:"";position:absolute;top:32px;left:64px;right:0;border-top:2px dashed #c4c9e6}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{margin:0;color:var(--ink-2);font-size:15px}
+.step .tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--navy);background:var(--navy-soft);border-radius:6px;padding:3px 8px}
+
+.alt{background:#f6f7fb}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.card .ic2{width:44px;height:44px;border-radius:12px;background:var(--navy-soft);color:var(--navy);display:grid;place-items:center;margin-bottom:16px}
+.card .ic2 svg{width:24px;height:24px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.card .sample{margin-top:14px;font:500 13px/1.5 ui-monospace,Consolas,monospace;background:#f6f7fb;border-radius:8px;padding:8px 10px;color:var(--ink)}
+.sample .crit{color:var(--danger);font-weight:700}
+.sample .pend{color:#b45309;font-weight:700}
+
+.cta{background:var(--night);color:#eef1f6;background-image:radial-gradient(700px 400px at 85% 0%,#3a2413 0%,transparent 60%)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cta h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:14px}
+.cta p{color:#aab2c0;margin:0 0 24px}
+.box{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:18px;padding:30px;display:flex;flex-direction:column}
+.box .btn{align-self:flex-start;margin-top:auto}
+.req{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:8px;color:#c3c9d4;font-size:15px}
+.req li::before{content:"✓";color:var(--orange);font-weight:700;margin-right:10px}
+
+footer{background:#090b10;color:#8b93a1;font-size:14px;padding:28px max(5vw,16px) calc(28px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center}
+footer .sp{margin-right:auto}
+footer a{color:#c3c9d4;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .stage{height:70vh;min-height:440px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  .step:nth-child(2)::after{display:none}
+}
+@media(max-width:640px){
+  .nav nav{display:none}
+  .duo,.grid,.cta .wrap,.flow{grid-template-columns:minmax(0,1fr)}
+  .step::after{display:none}
+  .lead{font-size:17px}
+  .stage{height:78vh;min-height:520px;border-radius:16px}
+  .panel,.box,.card{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/icon.jpg" alt="">Diagnóstico vehicular UAGRM</a>
+    <nav aria-label="Secciones">
+      <a href="#problema">Problema</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#descargar">Descargar</a>
+    </nav>
+    <a class="btn btn-orange" href="https://taller-frontend.proudriver-ee00705b.canadacentral.azurecontainerapps.io">Entrar al panel</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Diagnóstico preventivo para la flota de la UAGRM</h1>
+      <p class="lead">Conecta un adaptador OBD-II al vehículo, escanea con la app y recibe un diagnóstico en lenguaje claro. Si la falla es crítica, la orden de trabajo se crea sola.</p>
+      <div class="ctas">
+        <a class="btn btn-orange" href="#descargar">Descargar la app</a>
+        <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+      <div class="facts">
+        <div><b>OBD-II</b><span>estándar SAE J1979</span></div>
+        <div><b>Bluetooth</b><span>adaptador ELM327</span></div>
+        <div><b>IA + n8n</b><span>diagnóstico y órdenes</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="stage">
+        <iframe src="demo-3d.html" title="Tutorial 3D: cómo conectar el adaptador OBD-II en cinco pasos"></iframe>
+      </div>
+      <p class="hint">Arrastra para girar el adaptador · usa «Siguiente» para recorrer los 5 pasos</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="problema">
+  <div class="wrap">
+    <div class="head">
+      <h2>Del arreglo de emergencia al mantenimiento a tiempo</h2>
+      <p>Las computadoras de los vehículos ya registran sus fallas. Nadie las estaba leyendo.</p>
+    </div>
+    <div class="duo">
+      <div class="panel now">
+        <h3>Hoy</h3>
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>Mantenimiento reactivo.</b> Un bus o una camioneta se atiende recién cuando ya quedó inoperativo.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>Sin historial digital.</b> No hay registro de telemetría ni de los códigos de falla del motor.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>Autorización lenta.</b> El trámite del mantenimiento empieza tarde y la reparación sale más cara.</span></li>
+        </ul>
+      </div>
+      <div class="panel next">
+        <h3>Con el sistema</h3>
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#000878" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Captura en minutos.</b> Un inspector lee el VIN, los códigos de falla y el voltaje desde su teléfono.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#000878" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Diagnóstico comprensible.</b> Un filtro de negocio separa lo confirmado de lo pendiente y la IA explica la causa probable.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#000878" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Acción automática.</b> Ante una falla crítica se notifica al responsable y se genera la orden de trabajo.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="como-funciona">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cómo funciona</h2>
+      <p>La app solo captura y envía. Toda la lógica vive en el servidor.</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <div class="node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h24l-3 14H7z"/><circle cx="11" cy="14" r="1.2" fill="currentColor"/><circle cx="16" cy="14" r="1.2" fill="currentColor"/><circle cx="21" cy="14" r="1.2" fill="currentColor"/><circle cx="13" cy="18.5" r="1.2" fill="currentColor"/><circle cx="19" cy="18.5" r="1.2" fill="currentColor"/></svg></div>
+        <h3>1. Adaptador</h3>
+        <p>Un ELM327 se enchufa al puerto OBD-II, bajo el tablero del conductor.</p>
+        <span class="tag">Vehículos de 12 V</span>
+      </div>
+      <div class="step">
+        <div class="node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg></div>
+        <h3>2. App Android</h3>
+        <p>Se empareja por Bluetooth y hace un barrido: VIN, códigos de falla y voltaje.</p>
+        <span class="tag">Flutter · Bluetooth SPP</span>
+      </div>
+      <div class="step">
+        <div class="node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M10 9.5h.01M10 22.5h.01"/></svg></div>
+        <h3>3. Servidor + IA</h3>
+        <p>Filtra si el código es confirmado o pendiente y la IA redacta causa, severidad y pasos a seguir.</p>
+        <span class="tag">NestJS · PostgreSQL</span>
+      </div>
+      <div class="step">
+        <div class="node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a8 8 0 0 0-8 8c0 7-3 9-3 9h22s-3-2-3-9a8 8 0 0 0-8-8z"/><path d="M13 25a3 3 0 0 0 6 0"/></svg></div>
+        <h3>4. Automatización</h3>
+        <p>n8n avisa al responsable y crea la orden de trabajo cuando la falla es crítica.</p>
+        <span class="tag">n8n · notificaciones push</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="funciones">
+  <div class="wrap">
+    <div class="head">
+      <h2>Lo que puedes hacer</h2>
+      <p>Una app móvil para el inspector y un panel web para la administración de la flota.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg></div>
+        <h3>Escaneo OBD-II</h3>
+        <p>Lectura del VIN, los códigos de falla activos, pendientes y permanentes, y el voltaje de la batería.</p>
+        <div class="sample">VIN 5TFCZ5AN3MX255216 · 13,3 V</div>
+      </div>
+      <div class="card">
+        <div class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <h3>Diagnóstico con IA</h3>
+        <p>Cada código se explica en lenguaje natural: causa raíz probable, severidad y pasos recomendados.</p>
+        <div class="sample"><span class="crit">P0301</span> fallo de encendido, cilindro 1</div>
+      </div>
+      <div class="card">
+        <div class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6c0 5-2 7-2 7h16s-2-2-2-7a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"/></svg></div>
+        <h3>Alertas push</h3>
+        <p>Las fallas críticas llegan al teléfono del responsable al momento, sin revisar el panel.</p>
+        <div class="sample"><span class="pend">P2195</span> prueba no finalizada: sin alerta</div>
+      </div>
+      <div class="card">
+        <div class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <h3>Órdenes de trabajo</h3>
+        <p>Se generan solas ante una falla crítica y se siguen hasta su cierre, con su estado siempre visible.</p>
+      </div>
+      <div class="card">
+        <div class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Historial por vehículo</h3>
+        <p>Todos los escaneos y diagnósticos de cada bus, camioneta o ambulancia, ordenados en el tiempo.</p>
+      </div>
+      <div class="card">
+        <div class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4"/></svg></div>
+        <h3>Panel web</h3>
+        <p>La administración ve el estado de la flota, aprueba órdenes y gestiona usuarios y vehículos.</p>
+      </div>
+    </div>
+    <p style="margin:20px 0 0;font-size:13px;color:var(--ink-2)">Los ejemplos de VIN y códigos son lecturas reales de las pruebas con una Toyota Tacoma 2021.</p>
+  </div>
+</section>
+
+<section class="band cta" id="descargar">
+  <div class="wrap">
+    <div class="box">
+      <h2>Descarga la app</h2>
+      <p>Para inspectores y conductores que hacen el escaneo en el vehículo.</p>
+      <ul class="req">
+        <li>Teléfono Android con Bluetooth</li>
+        <li>Adaptador ELM327 (OBD-II)</li>
+        <li>Vehículo liviano de 12 V con puerto OBD-II</li>
+      </ul>
+      <a class="btn btn-orange" href="https://drive.google.com/drive/folders/15Rc9GwFSbga9pT1B-k4_wp-4JxrYUSEj?usp=sharing" target="_blank" rel="noopener">Descargar APK para Android</a>
+    </div>
+    <div class="box">
+      <h2>Entra al panel web</h2>
+      <p>Para la administración de la flota: estado de los vehículos, diagnósticos, órdenes de trabajo y usuarios.</p>
+      <ul class="req">
+        <li>Cualquier navegador moderno</li>
+        <li>Cuenta asignada por el administrador</li>
+      </ul>
+      <a class="btn btn-ghost" href="https://taller-frontend.proudriver-ee00705b.canadacentral.azurecontainerapps.io">Abrir el panel</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="sp">UAGRM · FICCT · Taller de Grado I (INF511) · 2026</span>
+    <a href="https://taller-frontend.proudriver-ee00705b.canadacentral.azurecontainerapps.io/privacidad">Privacidad</a>
+    <a href="https://taller-frontend.proudriver-ee00705b.canadacentral.azurecontainerapps.io/terminos">Términos</a>
+  </div>
+</footer>
+
+</body>
+</html>
